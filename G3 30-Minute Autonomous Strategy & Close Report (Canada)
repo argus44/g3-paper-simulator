@@ -1,0 +1,39 @@
+  schedule:
+    # Runs every 30 minutes from 13:30 UTC (7:30 AM MST / 9:30 AM ET) to 21:00 UTC (3:00 PM MST / 5:00 PM ET), Mon-Fri
+    - cron: '0,30 13-21 * * 1-5'
+  workflow_dispatch: # Allows 1-click manual test runs anytime
+
+permissions:
+  contents: write
+
+jobs:
+  run-g3-engine:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout G3 Repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Dependencies
+        run: pip install requests yfinance
+
+      - name: Execute G3 Fractional Kelly Scan (Canada Route)
+        env:
+          G3_ROUTE_CURRENCY: 'CAD'
+          G3_STARTING_CAPITAL: '5000.0'
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: python g3_worker.py
+
+      - name: Save Updated Paper Portfolio State
+        run: |
+          git config user.name "G3-Quant-Bot"
+          git config user.email "bot@g3capital.local"
+          git add g3_paper_state.json
+          git diff --staged --quiet || git commit -m "chore: update G3 paper ledger & trade log"
+          git push
