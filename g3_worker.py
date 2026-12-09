@@ -187,4 +187,6 @@ def run_g3_cycle():
 
 
 if __name__ == "__main__":
-    run_g3_cycle()
+       if os.getenv("GITHUB_EVENT_NAME") == "workflow_dispatch":
+           send_phone_alert("G³ Bot Online ✅", "Manual test run connected to your Telegram!")
+       run_g3_cycle()
