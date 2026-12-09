@@ -1,0 +1,14 @@
+{
+  "starting_capital": 5000.0,
+  "last_close_nav": 5000.0,
+  "shares": {
+    "VFV.TO": 6.801981,
+    "NVDA.NE": 32.095767,
+    "ZTL.NE": 25.03477,
+    "BRK.NE": 18.634287,
+    "CGL.TO": 22.108242,
+    "CBIL.TO": 10.493704
+  },
+  "cash": 0.0,
+  "trade_history": []
+}
