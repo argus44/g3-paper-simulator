@@ -52,12 +52,13 @@ def send_phone_alert(title: str, body: str):
 
     if TELEGRAM_TOKEN and TELEGRAM_CHAT_ID:
         url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
-        requests.post(
+        resp = requests.post(
             url,
             json={"chat_id": TELEGRAM_CHAT_ID, "text": message, "parse_mode": "Markdown"},
             timeout=10,
         )
-
+        print("TELEGRAM_STATUS:", resp.status_code, resp.text)
+        
     if DISCORD_WEBHOOK:
         requests.post(
             DISCORD_WEBHOOK,
