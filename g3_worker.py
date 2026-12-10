@@ -50,11 +50,14 @@ def send_phone_alert(title: str, body: str):
     message = f"*{title}*\n{body}"
     print(message)
 
-    if TELEGRAM_TOKEN and TELEGRAM_CHAT_ID:
-        url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
+    clean_token = TELEGRAM_TOKEN.strip().removeprefix("bot")
+    clean_chat_id = TELEGRAM_CHAT_ID.strip()
+    if clean_token and clean_chat_id:
+        print(f"DEBUG_TOKEN: len={len(clean_token)}, start={clean_token[:6]}, end={clean_token[-4:]}")
+        url = f"https://api.telegram.org/bot{clean_token}/sendMessage"
         resp = requests.post(
             url,
-            json={"chat_id": TELEGRAM_CHAT_ID, "text": message, "parse_mode": "Markdown"},
+            json={"chat_id": clean_chat_id, "text": message},
             timeout=10,
         )
         print("TELEGRAM_STATUS:", resp.status_code, resp.text)
